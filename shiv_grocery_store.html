@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Grocery Store - Fresh & Organic Essentials</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Utility Styles -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .slide-transition { transition: transform 0.5s ease-in-out; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 glass-effect border-b border-gray-100 shadow-sm transition-all duration-300">
+        <!-- Top Announcement Bar -->
+        <div class="bg-brand-700 text-white text-xs py-1.5 px-4 text-center font-medium flex justify-between items-center max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <p class="w-full text-center sm:text-left"><i class="fa-solid fa-truck-fast mr-2"></i> Free Superfast Express Delivery on orders above ₹499 in Town!</p>
+            <div class="hidden sm:flex items-center space-x-4 shrink-0 text-gray-200">
+                <span><i class="fa-solid fa-phone text-xs mr-1"></i> +91 98765 43210</span>
+                <span><i class="fa-solid fa-clock text-xs mr-1"></i> Open: 7 AM - 10 PM</span>
+            </div>
+        </div>
+
+        <!-- Main Nav -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-2 group shrink-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-leaf text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-tight text-gray-900 group-hover:text-brand-700 transition-colors">SHIV</span>
+                    <span class="block text-[10px] tracking-widest font-bold uppercase text-brand-600 -mt-1">Organic Store</span>
+                </div>
+            </a>
+
+            <!-- Search Bar (Desktop) -->
+            <div class="hidden md:flex flex-1 max-w-md relative mx-4">
+                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Search fresh vegetables, atta, ghee, spices..." class="w-full pl-10 pr-10 py-2.5 rounded-full border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm transition-all shadow-inner">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3.5 top-3 text-gray-400 hover:text-gray-600 text-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-gray-600">
+                <a href="#home" class="hover:text-brand-600 transition-colors py-1">Home</a>
+                <a href="#slider-section" class="hover:text-brand-600 transition-colors py-1">Highlights</a>
+                <a href="#products-section" class="hover:text-brand-600 transition-colors py-1">Products</a>
+                <a href="#about-section" class="hover:text-brand-600 transition-colors py-1">About Us</a>
+                <a href="#contact-section" class="hover:text-brand-600 transition-colors py-1">Contact Us</a>
+            </div>
+
+            <!-- Action Controls (Cart & Mobile Menu Toggle) -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <!-- Cart Trigger Button -->
+                <button onclick="toggleCartDrawer()" class="relative p-2.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500 flex items-center justify-center">
+                    <i class="fa-solid fa-basket-shopping text-lg"></i>
+                    <span id="cartCountBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative w-full">
+                <input type="text" id="mobileSearchInput" oninput="handleSearch(true)" placeholder="Search groceries..." class="w-full pl-9 pr-8 py-2 rounded-full border border-gray-200 bg-gray-50 focus:bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-md font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Home</a>
+            <a href="#slider-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-md font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Highlights</a>
+            <a href="#products-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-md font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Products</a>
+            <a href="#about-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-md font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">About Us</a>
+            <a href="#contact-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-md font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- Hero Banner / Featured 5 Product Slider Section -->
+    <section id="slider-section" class="pt-6 pb-12 bg-gradient-to-b from-brand-50/60 to-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-6">
+                <div>
+                    <span class="text-xs uppercase tracking-wider font-bold text-brand-600 bg-brand-100 px-3 py-1 rounded-full">Weekly Fresh Highlights</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">Featured Essentials at Shiv</h2>
+                </div>
+                <p class="text-sm text-gray-500 mt-2 md:mt-0">Swipe or use arrows to discover our top 5 handpicked organic items</p>
+            </div>
+
+            <!-- Image Slider Container -->
+            <div class="relative group rounded-3xl overflow-hidden shadow-2xl bg-gray-900 border border-gray-100 min-h-[380px] sm:min-h-[440px] flex items-center">
+                <!-- Slides Wrapper -->
+                <div id="sliderWrapper" class="flex w-full h-full transition-transform duration-700 ease-out">
+                    <!-- Dynamic Slide Items Generated by JavaScript -->
+                </div>
+
+                <!-- Slider Controls Overlay -->
+                <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/30 backdrop-blur-md hover:bg-white text-gray-800 hover:text-brand-600 shadow-lg flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 hover:scale-110 z-10">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/30 backdrop-blur-md hover:bg-white text-gray-800 hover:text-brand-600 shadow-lg flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 hover:scale-110 z-10">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+
+                <!-- Slide Dots Indicator -->
+                <div id="sliderDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-10 bg-black/40 px-4 py-2 rounded-full backdrop-blur-sm">
+                    <!-- Dots dynamically rendered -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges Bar -->
+    <section class="py-8 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="p-4 rounded-2xl bg-brand-50/50 hover:bg-brand-50 transition-colors">
+                <i class="fa-solid fa-shield-halved text-2xl text-brand-600 mb-2"></i>
+                <h4 class="font-bold text-gray-800 text-sm">100% Pure & Organic</h4>
+                <p class="text-xs text-gray-500 mt-1">Directly sourced from trusted farms</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-50/50 hover:bg-brand-50 transition-colors">
+                <i class="fa-solid fa-truck-ramp-box text-2xl text-brand-600 mb-2"></i>
+                <h4 class="font-bold text-gray-800 text-sm">Express Local Delivery</h4>
+                <p class="text-xs text-gray-500 mt-1">Delivered to your doorstep in 2 hours</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-50/50 hover:bg-brand-50 transition-colors">
+                <i class="fa-solid fa-indian-rupee-sign text-2xl text-brand-600 mb-2"></i>
+                <h4 class="font-bold text-gray-800 text-sm">Best Wholesale Price</h4>
+                <p class="text-xs text-gray-500 mt-1">Guaranteed lowest local market rates</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-50/50 hover:bg-brand-50 transition-colors">
+                <i class="fa-solid fa-headset text-2xl text-brand-600 mb-2"></i>
+                <h4 class="font-bold text-gray-800 text-sm">Instant Help & Support</h4>
+                <p class="text-xs text-gray-500 mt-1">Friendly phone & WhatsApp assistance</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase Section -->
+    <section id="products-section" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Title & Filter Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-brand-600 font-bold text-xs uppercase tracking-wider bg-brand-100 px-3 py-1 rounded-full">Fresh Pantry</span>
+                    <h2 class="text-3xl font-black text-gray-900 mt-2">Explore Our Featured Products</h2>
+                    <p class="text-sm text-gray-500 mt-1">5 Premium everyday grocery staples curated for your health & taste.</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                    <button onclick="filterCategory('all')" id="tab-all" class="category-btn active px-4 py-2 rounded-full bg-brand-600 text-white shadow-sm transition-all">All Products (5)</button>
+                    <button onclick="filterCategory('fruits')" id="tab-fruits" class="category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all">Fruits & Veggies</button>
+                    <button onclick="filterCategory('staples')" id="tab-staples" class="category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all">Grains & Atta</button>
+                    <button onclick="filterCategory('dairy')" id="tab-dairy" class="category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all">Dairy & Ghee</button>
+                    <button onclick="filterCategory('spices')" id="tab-spices" class="category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all">Pure Spices</button>
+                </div>
+            </div>
+
+            <!-- Products Grid (5 Main Detailed Items) -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                <!-- Dynamically populated via Javascript -->
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="hidden text-center py-16">
+                <i class="fa-solid fa-basket-shopping-simple text-5xl text-gray-300 mb-3"></i>
+                <p class="text-lg font-bold text-gray-600">No matching products found</p>
+                <p class="text-sm text-gray-400">Try searching for "Atta", "Mango", "Ghee" or "Spices"</p>
+                <button onclick="clearSearch()" class="mt-4 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about-section" class="py-20 bg-white border-t border-gray-100 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Visual Banner -->
+                <div class="relative">
+                    <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80" alt="Shiv Grocery Store" class="w-full h-96 object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- Decorative Experience Badge -->
+                    <div class="absolute -bottom-6 -right-6 z-20 bg-brand-600 text-white p-6 rounded-2xl shadow-xl hidden sm:block">
+                        <p class="text-4xl font-black">25+</p>
+                        <p class="text-xs uppercase font-semibold tracking-wider">Years of Trust & Freshness</p>
+                    </div>
+                    <!-- Background Accent Circle -->
+                    <div class="absolute -top-10 -left-10 w-48 h-48 bg-brand-100 rounded-full blur-3xl opacity-70"></div>
+                </div>
+
+                <!-- Right Text Content -->
+                <div class="space-y-6">
+                    <div>
+                        <span class="text-brand-600 font-bold text-xs uppercase tracking-wider bg-brand-100 px-3 py-1 rounded-full">Our Heritage</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-gray-900 mt-2">Welcome to Shiv Grocery Store</h2>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">
+                        At <strong class="text-gray-900">Shiv Grocery Store</strong>, we believe every meal deserves the highest quality, pesticide-free, and farm-fresh ingredients. Established in 1998, we started as a small neighborhood shop with a simple mission: bringing pure, unadulterated essentials straight from local farmers to your kitchen table.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Today, Shiv Grocery has evolved into a trusted one-stop destination for authentic Indian staples — from cold-pressed oils and pure A2 cow ghee to handpicked organic spices and farm-fresh seasonal produce. We carefully test and inspect every product so your family gets nothing but pure health in Indian Rupees values you love.
+                    </p>
+
+                    <!-- Key Pillars Grid -->
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-1 font-bold">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Farm-to-Door Sourcing</h4>
+                                <p class="text-xs text-gray-500">Zero middleman markup</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-1 font-bold">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Strict Quality Testing</h4>
+                                <p class="text-xs text-gray-500">100% natural & pure</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Statistics -->
+                    <div class="pt-4 border-t border-gray-100 grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <span class="text-2xl font-black text-brand-700">15,000+</span>
+                            <span class="block text-xs font-medium text-gray-500">Happy Families</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-black text-brand-700">500+</span>
+                            <span class="block text-xs font-medium text-gray-500">Organic Products</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-black text-brand-700">4.9 ★</span>
+                            <span class="block text-xs font-medium text-gray-500">Customer Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact-section" class="py-20 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 font-bold text-xs uppercase tracking-wider bg-brand-100 px-3 py-1 rounded-full">Get In Touch</span>
+                <h2 class="text-3xl font-black text-gray-900 mt-2">Contact Shiv Grocery Store</h2>
+                <p class="text-sm text-gray-500 mt-1">Have a query about your order or need wholesale inquiries? We are always here to help!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Store Info Cards -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-start gap-4 hover:border-brand-500 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 text-xl font-bold">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Main Store Address</h4>
+                            <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                                Shiv Grocery & Supermarket, Plot No. 42, Main Market Road, Opp. Central Park, Jamnagar, Gujarat - 361001, India
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-start gap-4 hover:border-brand-500 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 text-xl font-bold">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Phone & WhatsApp Order</h4>
+                            <p class="text-xs text-gray-600 mt-1">+91 98765 43210 / +91 91234 56789</p>
+                            <p class="text-[11px] text-brand-600 font-semibold mt-0.5">Support Hours: 7:00 AM - 10:00 PM (Daily)</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-start gap-4 hover:border-brand-500 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 text-xl font-bold">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Email Address</h4>
+                            <p class="text-xs text-gray-600 mt-1">support@shivgroc.in / orders@shivgroc.in</p>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Simulated Map Banner -->
+                    <div class="bg-gradient-to-r from-brand-700 to-emerald-800 text-white p-6 rounded-2xl shadow-md flex items-center justify-between">
+                        <div>
+                            <h5 class="font-bold text-sm">Need Same-Day Delivery?</h5>
+                            <p class="text-xs text-emerald-100 mt-0.5">Call our order hotline directly for fast dispatch.</p>
+                        </div>
+                        <a href="tel:+919876543210" class="px-4 py-2 bg-white text-brand-800 rounded-xl text-xs font-bold hover:bg-brand-50 transition-colors shrink-0">Call Now</a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7 bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-extrabold text-gray-900 mb-6">Send Us a Message</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1">Your Full Name *</label>
+                                <input type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1">Phone Number *</label>
+                                <input type="tel" required placeholder="+91 9876543210" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Email Address</label>
+                            <input type="email" placeholder="rahul@example.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Subject</label>
+                            <select class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <option>General Inquiry</option>
+                                <option>Order Status & Delivery</option>
+                                <option>Bulk Wholesale Order</option>
+                                <option>Product Feedback</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Your Message *</label>
+                            <textarea required rows="4" placeholder="How can Shiv Grocery assist you today?" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide-over Cart Drawer -->
+    <div id="cartDrawerBackdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 transition-opacity hidden opacity-0"></div>
+    <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-brand-50">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-basket-shopping text-brand-700 text-xl"></i>
+                <h3 class="font-extrabold text-gray-900 text-lg">Your Shopping Basket</h3>
+            </div>
+            <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-full bg-white text-gray-500 hover:text-gray-800 flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Cart Footer / Summary -->
+        <div class="p-5 border-t border-gray-100 bg-gray-50 space-y-3">
+            <div class="flex justify-between text-sm text-gray-600">
+                <span>Subtotal</span>
+                <span id="cartSubtotal" class="font-bold text-gray-900">₹0</span>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600">
+                <span>GST (5% Included)</span>
+                <span id="cartGst" class="font-medium text-gray-700">₹0</span>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600">
+                <span>Delivery Fee</span>
+                <span id="cartDelivery" class="font-semibold text-brand-600">FREE</span>
+            </div>
+            <div class="border-t border-gray-200 pt-3 flex justify-between text-base font-black text-gray-900">
+                <span>Total Amount</span>
+                <span id="cartTotal" class="text-brand-700 text-xl">₹0</span>
+            </div>
+
+            <button id="checkoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                <span>Proceed to Checkout</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick View Product Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative animate-scaleUp">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Modal content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 overflow-y-auto max-h-[90vh] shadow-2xl relative">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-2xl font-black text-gray-900 mb-1">Checkout Order</h3>
+            <p class="text-xs text-gray-500 mb-6">Complete your order details for instant doorstep delivery by Shiv Grocery</p>
+
+            <form onsubmit="handlePlaceOrder(event)" class="space-y-4">
+                <div class="bg-brand-50 p-4 rounded-xl border border-brand-100 flex justify-between items-center mb-4">
+                    <div>
+                        <p class="text-xs text-gray-600">Total Payable Amount</p>
+                        <p id="checkoutTotalAmount" class="text-xl font-black text-brand-800">₹0</p>
+                    </div>
+                    <span class="text-xs font-semibold text-brand-700 bg-brand-200/60 px-2.5 py-1 rounded-full"><i class="fa-solid fa-truck"></i> Express Delivery</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Full Name *</label>
+                    <input type="text" required placeholder="Enter your full name" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number *</label>
+                        <input type="tel" required placeholder="10-digit mobile number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Pincode *</label>
+                        <input type="text" required placeholder="361001" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Delivery Address *</label>
+                    <textarea required rows="2" placeholder="House/Flat No., Building, Street, Area" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-2">Select Payment Method</label>
+                    <div class="grid grid-cols-2 gap-3 text-xs font-semibold">
+                        <label class="border border-brand-500 bg-brand-50/40 p-3 rounded-xl flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="payment" value="upi" checked class="text-brand-600 focus:ring-brand-500">
+                            <span><i class="fa-solid fa-qrcode text-brand-600 mr-1"></i> UPI / GPay / PhonePe</span>
+                        </label>
+                        <label class="border border-gray-200 p-3 rounded-xl flex items-center gap-2 cursor-pointer hover:border-brand-300">
+                            <input type="radio" name="payment" value="cod" class="text-brand-600 focus:ring-brand-500">
+                            <span><i class="fa-solid fa-money-bill-wave text-green-600 mr-1"></i> Cash on Delivery</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-black rounded-xl shadow-lg mt-4 transition-all">
+                    Confirm & Place Order (₹)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Confirmation Modal -->
+    <div id="orderSuccessModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl relative animate-bounceIn">
+            <div class="w-20 h-20 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-black text-gray-900">Order Placed Successfully!</h3>
+            <p class="text-xs text-gray-500 mt-2">Thank you for shopping with <strong>Shiv Grocery Store</strong>. Your order is being packed with love and will reach you shortly!</p>
+            <div class="bg-gray-50 p-4 rounded-2xl my-6 text-left text-xs space-y-1.5 border border-gray-100">
+                <p><strong>Order ID:</strong> #SHIV-<span id="successOrderId">98214</span></p>
+                <p><strong>Estimated Delivery:</strong> Today within 2 Hours</p>
+                <p><strong>Payment Status:</strong> Pending on Delivery</p>
+            </div>
+            <button onclick="closeSuccessModal()" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-md">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-gray-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fa-solid fa-circle-info text-brand-400" id="toastIcon"></i>
+        <span id="toastMsg" class="text-xs font-medium">Notification message</span>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-300 mt-auto pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-lg">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tight text-white">SHIV</span>
+                </div>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Shiv Grocery Store is your premier neighborhood market bringing farm-fresh veggies, unrefined oils, organic staples, and pure dairy straight to your doorstep.
+                </p>
+                <div class="flex space-x-3 text-brand-400 text-lg">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-white font-bold text-sm mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li><a href="#home" class="hover:text-brand-400 transition-colors">Home Page</a></li>
+                    <li><a href="#slider-section" class="hover:text-brand-400 transition-colors">Weekly Highlights</a></li>
+                    <li><a href="#products-section" class="hover:text-brand-400 transition-colors">Featured 5 Products</a></li>
+                    <li><a href="#about-section" class="hover:text-brand-400 transition-colors">About Shiv Store</a></li>
+                    <li><a href="#contact-section" class="hover:text-brand-400 transition-colors">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Product Categories -->
+            <div>
+                <h4 class="text-white font-bold text-sm mb-4">Categories</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li><a href="#products-section" onclick="filterCategory('fruits')" class="hover:text-brand-400 transition-colors">Fresh Fruits & Mangoes</a></li>
+                    <li><a href="#products-section" onclick="filterCategory('staples')" class="hover:text-brand-400 transition-colors">Whole Wheat Atta & Rice</a></li>
+                    <li><a href="#products-section" onclick="filterCategory('dairy')" class="hover:text-brand-400 transition-colors">A2 Pure Cow Ghee & Milk</a></li>
+                    <li><a href="#products-section" onclick="filterCategory('spices')" class="hover:text-brand-400 transition-colors">Organic Kashmiri Saffron</a></li>
+                    <li><a href="#products-section" onclick="filterCategory('spices')" class="hover:text-brand-400 transition-colors">Green Cardamom / Elaichi</a></li>
+                </ul>
+            </div>
+
+            <!-- Store Timings & Support -->
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-sm mb-4">Store Timings & Location</h4>
+                <p class="text-xs text-gray-400"><i class="fa-solid fa-clock text-brand-500 mr-2"></i> Mon - Sun: 7:00 AM - 10:00 PM</p>
+                <p class="text-xs text-gray-400"><i class="fa-solid fa-location-pin text-brand-500 mr-2"></i> Main Market Road, Jamnagar, India</p>
+                <p class="text-xs text-gray-400"><i class="fa-solid fa-phone text-brand-500 mr-2"></i> +91 98765 43210</p>
+                <div class="pt-2">
+                    <span class="inline-block bg-brand-900 text-brand-300 text-[11px] font-semibold px-3 py-1.5 rounded-lg border border-brand-800">
+                        <i class="fa-solid fa-badge-check mr-1"></i> FSSAI Certified License #10022011000452
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+            <p>© 2026 Shiv Grocery Store. All Rights Reserved.</p>
+            <p class="mt-2 sm:mt-0">Prices listed in Indian Rupees (₹ INR)</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. Core Data: 5 Featured Products Definition
+        // ==========================================
+        const products = [
+            {
+                id: 1,
+                name: "Fresh Organic Alphonso Mangoes",
+                category: "fruits",
+                price: 699,
+                originalPrice: 899,
+                unit: "1 Dozen (12 Pcs)",
+                rating: 4.9,
+                reviews: 142,
+                image: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=800&q=80",
+                description: "Handpicked naturally ripened Devgad Alphonso Mangoes. Rich aroma, velvety sweet pulp, and zero artificial carbide ripening guarantee.",
+                tag: "Bestseller",
+                inStock: true
+            },
+            {
+                id: 2,
+                name: "Organic Whole Wheat Atta",
+                category: "staples",
+                price: 280,
+                originalPrice: 320,
+                unit: "5 Kg Pack",
+                rating: 4.8,
+                reviews: 98,
+                image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80",
+                description: "100% Sharbati whole wheat stone-ground chakki fresh atta. Retains natural wheat bran, fiber, and nutrients for softest rotis.",
+                tag: "Essential",
+                inStock: true
+            },
+            {
+                id: 3,
+                name: "Pure Farm A2 Cow Ghee",
+                category: "dairy",
+                price: 620,
+                originalPrice: 750,
+                unit: "1 Litre Jar",
+                rating: 5.0,
+                reviews: 210,
+                image: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=800&q=80",
+                description: "Traditionally prepared Bilona method A2 Desi Cow Ghee. Rich golden granular texture, divine aroma, and high digestive immunity booster.",
+                tag: "Pure Organic",
+                inStock: true
+            },
+            {
+                id: 4,
+                name: "Premium Kashmiri Saffron (Kesar)",
+                category: "spices",
+                price: 350,
+                originalPrice: 450,
+                unit: "1 Gram Box",
+                rating: 4.9,
+                reviews: 87,
+                image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80",
+                description: "Grade-1 Mongra Kashmiri Saffron threads. Deep crimson red threads known for authentic natural fragrance, vibrant color, and health benefits.",
+                tag: "Premium",
+                inStock: true
+            },
+            {
+                id: 5,
+                name: "Organic Green Cardamom (Elaichi)",
+                category: "spices",
+                price: 240,
+                originalPrice: 290,
+                unit: "200 Grams",
+                rating: 4.7,
+                reviews: 64,
+                image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80",
+                description: "Bold 8mm jumbo green cardamom pods sourced directly from Idukki, Kerala. Packed with natural aromatic oils for chai and sweets.",
+                tag: "Fresh Harvest",
+                inStock: true
+            }
+        ];
+
+        // State variables
+        let cart = [];
+        let currentSlide = 0;
+        let slideTimer = null;
+        let activeCategory = 'all';
+
+        // ==========================================
+        // 2. Initialization & Lifecycle
+        // ==========================================
+        window.onload = function() {
+            renderSlider();
+            renderProducts();
+            startSlideAutoPlay();
+            updateCartUI();
+        };
+
+        // ==========================================
+        // 3. Image Slider Carousel Logic
+        // ==========================================
+        function renderSlider() {
+            const wrapper = document.getElementById('sliderWrapper');
+            const dotsContainer = document.getElementById('sliderDots');
+
+            wrapper.innerHTML = '';
+            dotsContainer.innerHTML = '';
+
+            products.forEach((prod, index) => {
+                // Slide element
+                const slide = document.createElement('div');
+                slide.className = 'w-full flex-shrink-0 h-full relative flex items-center bg-gradient-to-r from-gray-900 via-gray-900/90 to-transparent';
+                slide.innerHTML = `
+                    <img src="${prod.image}" alt="${prod.name}" class="absolute inset-0 w-full h-full object-cover opacity-45 mix-blend-overlay">
+                    <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 py-12 flex flex-col justify-center max-w-xl text-white">
+                        <span class="inline-block bg-brand-500 text-white font-extrabold text-[11px] uppercase tracking-widest px-3 py-1 rounded-full w-max mb-3 shadow-sm">
+                            <i class="fa-solid fa-star text-amber-300 mr-1"></i> Featured Highlight #${index + 1}
+                        </span>
+                        <h3 class="text-2xl sm:text-4xl font-black text-white leading-tight mb-2 drop-shadow-md">${prod.name}</h3>
+                        <p class="text-xs sm:text-sm text-gray-200 mb-4 line-clamp-2">${prod.description}</p>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div>
+                                <span class="text-2xl sm:text-3xl font-extrabold text-brand-400">₹${prod.price}</span>
+                                <span class="text-xs text-gray-400 line-through ml-2">₹${prod.originalPrice}</span>
+                            </div>
+                            <span class="text-xs bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-lg text-white font-medium">${prod.unit}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="addToCart(${prod.id})" class="px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl shadow-lg transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> Add To Basket
+                            </button>
+                            <button onclick="openProductModal(${prod.id})" class="px-4 py-3 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-semibold rounded-xl transition-all">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                `;
+                wrapper.appendChild(slide);
+
+                // Indicator dot
+                const dot = document.createElement('button');
+                dot.className = `w-3 h-3 rounded-full transition-all ${index === 0 ? 'bg-brand-500 w-8' : 'bg-white/50 hover:bg-white'}`;
+                dot.setAttribute('onclick', `goToSlide(${index})`);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateSliderPosition() {
+            const wrapper = document.getElementById('sliderWrapper');
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Update Dots
+            const dots = document.querySelectorAll('#sliderDots button');
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.className = 'w-8 h-3 rounded-full bg-brand-500 transition-all';
+                } else {
+                    dot.className = 'w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all';
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % products.length;
+            updateSliderPosition();
+            resetSlideTimer();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + products.length) % products.length;
+            updateSliderPosition();
+            resetSlideTimer();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSliderPosition();
+            resetSlideTimer();
+        }
+
+        function startSlideAutoPlay() {
+            slideTimer = setInterval(() => {
+                currentSlide = (currentSlide + 1) % products.length;
+                updateSliderPosition();
+            }, 4500);
+        }
+
+        function resetSlideTimer() {
+            clearInterval(slideTimer);
+            startSlideAutoPlay();
+        }
+
+        // ==========================================
+        // 4. Products Rendering & Filter logic
+        // ==========================================
+        function renderProducts(itemsToRender = products) {
+            const grid = document.getElementById('productGrid');
+            const noResults = document.getElementById('noResults');
+
+            grid.innerHTML = '';
+
+            if (itemsToRender.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            itemsToRender.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = "product-card bg-white rounded-3xl p-4 shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 flex flex-col justify-between group";
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Product Image & Badge -->
+                        <div class="relative overflow-hidden rounded-2xl bg-gray-50 mb-4 h-48 flex items-center justify-center">
+                            <span class="absolute top-3 left-3 z-10 text-[10px] font-extrabold uppercase tracking-wider bg-brand-600 text-white px-2.5 py-1 rounded-full shadow-sm">
+                                ${prod.tag}
+                            </span>
+                            <button onclick="openProductModal(${prod.id})" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-gray-600 flex items-center justify-center shadow-sm backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                                <i class="fa-solid fa-expand text-xs"></i>
+                            </button>
+                            <img src="${prod.image}" alt="${prod.name}" class="product-img w-full h-full object-cover transition-transform duration-500">
+                        </div>
+
+                        <!-- Product Meta -->
+                        <div class="flex items-center justify-between text-xs text-gray-500 mb-1">
+                            <span class="font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md uppercase text-[10px]">${prod.category}</span>
+                            <span class="flex items-center text-amber-500 font-bold"><i class="fa-solid fa-star mr-1 text-[10px]"></i> ${prod.rating} (${prod.reviews})</span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-sm mb-1 line-clamp-1 group-hover:text-brand-600 transition-colors">${prod.name}</h3>
+                        <p class="text-xs text-gray-500 line-clamp-2 mb-3 leading-relaxed">${prod.description}</p>
+                    </div>
+
+                    <div>
+                        <!-- Price & Quantity Tag -->
+                        <div class="flex items-baseline justify-between mb-3 pt-2 border-t border-gray-50">
+                            <div>
+                                <span class="text-lg font-black text-gray-900">₹${prod.price}</span>
+                                <span class="text-xs text-gray-400 line-through ml-1">₹${prod.originalPrice}</span>
+                            </div>
+                            <span class="text-[11px] text-gray-500 font-medium">${prod.unit}</span>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button onclick="addToCart(${prod.id})" class="w-full py-2.5 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-basket-shopping"></i> Add To Cart
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCategory(category) {
+            activeCategory = category;
+            
+            // Update active state of buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.className = "category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all";
+            });
+            const activeBtn = document.getElementById(`tab-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "category-btn active px-4 py-2 rounded-full bg-brand-600 text-white shadow-sm transition-all";
+            }
+
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        function handleSearch(isMobile = false) {
+            const inputId = isMobile ? 'mobileSearchInput' : 'searchInput';
+            const query = document.getElementById(inputId).value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (query.length > 0 && clearBtn) clearBtn.classList.remove('hidden');
+
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.description.toLowerCase().includes(query) ||
+                p.category.toLowerCase().includes(query)
+            );
+
+            renderProducts(filtered);
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            filterCategory('all');
+        }
+
+        // ==========================================
+        // 5. Shopping Cart Management Logic
+        // ==========================================
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = cart.findIndex(item => item.id === productId);
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added "${product.name}" to basket!`);
+        }
+
+        function updateCartQuantity(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index > -1) {
+                cart[index].quantity += delta;
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            showToast("Item removed from basket");
+        }
+
+        function updateCartUI() {
+            const cartContainer = document.getElementById('cartItemsContainer');
+            const cartCountBadge = document.getElementById('cartCountBadge');
+            const cartSubtotal = document.getElementById('cartSubtotal');
+            const cartGst = document.getElementById('cartGst');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            // Total Count calculation
+            const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountBadge.textContent = totalItemsCount;
+
+            // Clear container
+            cartContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="text-center py-12 text-gray-400 space-y-3">
+                        <i class="fa-solid fa-basket-shopping text-4xl"></i>
+                        <p class="text-sm font-semibold">Your basket is empty</p>
+                        <p class="text-xs text-gray-400">Add fresh groceries from Shiv store to start!</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+                cartSubtotal.textContent = '₹0';
+                cartGst.textContent = '₹0';
+                cartTotal.textContent = '₹0';
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = "flex items-center gap-3 p-3 bg-gray-50 rounded-2xl border border-gray-100";
+                itemRow.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-gray-900 text-xs truncate">${item.name}</h4>
+                        <p class="text-[11px] text-gray-500">₹${item.price} x ${item.quantity}</p>
+                        <span class="text-xs font-black text-brand-700">₹${itemTotal}</span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-white border border-gray-200 rounded-lg p-1">
+                        <button onclick="updateCartQuantity(${item.id}, -1)" class="w-6 h-6 rounded flex items-center justify-center text-gray-600 hover:bg-gray-100 text-xs font-bold">-</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.quantity}</span>
+                        <button onclick="updateCartQuantity(${item.id}, 1)" class="w-6 h-6 rounded flex items-center justify-center text-gray-600 hover:bg-gray-100 text-xs font-bold">+</button>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-500 text-xs p-1">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                cartContainer.appendChild(itemRow);
+            });
+
+            // Math calculations
+            const gstAmount = Math.round(subtotal * 0.05);
+            const grandTotal = subtotal + gstAmount;
+
+            cartSubtotal.textContent = `₹${subtotal}`;
+            cartGst.textContent = `₹${gstAmount}`;
+            cartTotal.textContent = `₹${grandTotal}`;
+            document.getElementById('checkoutTotalAmount').textContent = `₹${grandTotal}`;
+        }
+
+        // ==========================================
+        // 6. UI Navigation, Modals & Toast Utilities
+        // ==========================================
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+
+            if (drawer.classList.contains('translate-x-full')) {
+                // Open
+                backdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                // Close
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openProductModal(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const modal = document.getElementById('productModal');
+            const modalContent = document.getElementById('productModalContent');
+
+            modalContent.innerHTML = `
+                <div class="h-64 md:h-full bg-gray-50 flex items-center justify-center p-4">
+                    <img src="${prod.image}" alt="${prod.name}" class="w-full h-full object-cover rounded-2xl">
+                </div>
+                <div class="p-6 md:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-brand-700 uppercase tracking-widest bg-brand-50 px-2.5 py-1 rounded-md">${prod.category}</span>
+                        <h3 class="text-2xl font-black text-gray-900 mt-2 mb-1">${prod.name}</h3>
+                        <p class="text-xs text-amber-500 font-bold mb-3 flex items-center">
+                            <i class="fa-solid fa-star mr-1"></i> ${prod.rating} (${prod.reviews} Customer Reviews)
+                        </p>
+                        <p class="text-xs text-gray-600 leading-relaxed mb-4">${prod.description}</p>
+                        
+                        <div class="bg-gray-50 p-3 rounded-xl space-y-1 mb-4 text-xs text-gray-600">
+                            <p><strong>Net Quantity:</strong> ${prod.unit}</p>
+                            <p><strong>Storage:</strong> Store in a cool & dry hygienic place</p>
+                            <p><strong>Sourced By:</strong> Shiv Organic Direct Farms</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-3xl font-black text-brand-700">₹${prod.price}</span>
+                            <span class="text-sm text-gray-400 line-through">₹${prod.originalPrice}</span>
+                            <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Save ₹${prod.originalPrice - prod.price}</span>
+                        </div>
+                        <button onclick="addToCart(${prod.id}); closeProductModal();" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-basket-shopping"></i> Add To Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function openCheckoutModal() {
+            toggleCartDrawer();
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function handlePlaceOrder(event) {
+            event.preventDefault();
+            closeCheckoutModal();
+
+            // Generate Random Order ID
+            document.getElementById('successOrderId').textContent = Math.floor(10000 + Math.random() * 90000);
+            
+            // Show Success Modal
+            const successModal = document.getElementById('orderSuccessModal');
+            successModal.classList.remove('hidden');
+
+            // Reset Cart
+            cart = [];
+            updateCartUI();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('orderSuccessModal').classList.add('hidden');
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            showToast("Thank you! Your message has been sent to Shiv Grocery.");
+            event.target.reset();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
